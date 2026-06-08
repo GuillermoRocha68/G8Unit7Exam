@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Grade 8 Unit 7 Exam</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            /* Futuristic radial gradient background */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .neon-border:focus-within {
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3), inset 0 0 5px rgba(6, 182, 212, 0.1);
+        }
+
+        .input-futuristic {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .input-futuristic:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+        }
+
+        .input-futuristic:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0891b2; }
+
+        /* Progress Bar Animation */
+        .progress-fill {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Radio Button Styling */
+        input[type="radio"] {
+            accent-color: #06b6d4;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        /* Make native calendar icon white */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-cyan-500/30 w-full shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 py-3">
+            <div class="flex justify-between items-center mb-2">
+                <h1 class="text-sm md:text-lg font-bold text-white heading-font uppercase tracking-wider">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> Mr. Rocha’s English Class
+                </h1>
+                <span id="progressText" class="text-xs md:text-sm text-slate-400 font-mono">0% Completed</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
+                <div id="progressBar" class="progress-fill bg-gradient-to-r from-cyan-500 to-blue-500 h-2.5 rounded-full shadow-[0_0_10px_#06b6d4]" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8 relative">
+        
+        <section id="step-0" class="step-container">
+            <div class="glass-panel rounded-2xl overflow-hidden mb-8">
+                <!-- Image Header -->
+                <div class="relative h-48 sm:h-64 bg-slate-800 w-full border-b border-cyan-500/30">
+                    <img src="image1.jpg" alt="Exam Banner" class="w-full h-full object-contain opacity-80" 
+                         onerror="this.src='https://placehold.co/1200x400/0f172a/06b6d4?text=Grade+8+Unit+7+Exam'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                </div>
+                
+                <div class="p-6 sm:p-8">
+                    <p class="text-slate-300 mb-8 text-lg">Welcome to your exam. Please enter your details below to begin. This system will track your progress and provide immediate feedback upon submission.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="neon-border bg-slate-800/50 p-1 rounded-lg transition-all">
+                            <label class="block text-xs text-cyan-400 uppercase tracking-wider font-bold ml-2 mt-2 mb-1">Student Name</label>
+                            <div class="flex items-center px-3 pb-2">
+                                <i class="fa-solid fa-user text-slate-400 mr-3"></i>
+                                <input type="text" id="studentName" class="input-futuristic w-full p-2 rounded bg-transparent border-none focus:ring-0" placeholder="Type your full name">
+                            </div>
+                        </div>
+                        
+                        <div class="neon-border bg-slate-800/50 p-1 rounded-lg transition-all">
+                            <label class="block text-xs text-cyan-400 uppercase tracking-wider font-bold ml-2 mt-2 mb-1">Exam Date</label>
+                            <div class="flex items-center px-3 pb-2">
+                                <i class="fa-solid fa-calendar text-white mr-3"></i>
+                                <input type="date" id="examDate" class="input-futuristic w-full p-2 rounded bg-transparent border-none focus:ring-0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-1" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-cyan-900/50 flex items-center justify-center border border-cyan-500 text-cyan-400">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 1: Listening Part 1</h2>
+                </div>
+                
+                <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 mb-6">
+                    <p class="text-slate-300 mb-4 text-sm sm:text-base"><i class="fa-solid fa-circle-info text-cyan-500 mr-2"></i><strong>Instructions:</strong> Listen to a conversation between Hugh and Emma. Decide who has each opinion, Hugh (H) or Emma (E).</p>
+                    
+                    <audio controls class="w-full rounded bg-slate-900 border border-slate-700 h-12">
+                        <source src="audio1.mp3" type="audio/mpeg">
+                        <source src="audio1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Q1 to Q8 -->
+                    <script>
+                        const act1Qs = [
+                            "British people always speak with an accent.",
+                            "British people eat fancy food.",
+                            "Not everyone from the UK is the same.",
+                            "Watching TV shows is a good way to understand people from a different country.",
+                            "Many British people are friendly and eat all kinds of food.",
+                            "Americans are pleasant.",
+                            "Some American tourists don’t behave nicely when they are abroad.",
+                            "Not everyone from one country is the same."
+                        ];
+                        act1Qs.forEach((q, i) => {
+                            document.write(`
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-800/40 p-4 rounded-lg border border-slate-700 hover:border-cyan-500/30 transition-colors gap-4">
+                                    <span class="text-slate-200 flex-1">${i+1}. ${q}</span>
+                                    <select id="act1-q${i+1}" class="input-futuristic rounded p-2 w-32 shrink-0 text-center font-bold">
+                                        <option value="">Select</option>
+                                        <option value="H">Hugh (H)</option>
+                                        <option value="E">Emma (E)</option>
+                                    </select>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+                
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act1" class="text-sm"></div>
+                    <button id="btn-check-act1" onclick="checkAnswers('act1')" class="bg-slate-700 hover:bg-slate-600 border border-cyan-500/50 text-cyan-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-2" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-cyan-900/50 flex items-center justify-center border border-cyan-500 text-cyan-400">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 2: Listening Part 2</h2>
+                </div>
+                
+                <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 mb-6">
+                    <p class="text-slate-300 mb-4"><i class="fa-solid fa-circle-info text-cyan-500 mr-2"></i><strong>Instructions:</strong> Listen again and choose the correct answers.</p>
+                    <audio controls class="w-full rounded bg-slate-900 border border-slate-700 h-12">
+                        <source src="audio1.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <div class="space-y-6">
+                    <script>
+                        const act2Qs = [
+                            { q: "Emma says that tourists come to her city because of", opts: ["A. the summer weather.", "B. the history of the place."] },
+                            { q: "Hugh thinks that the gourmet restaurants are popular because", opts: ["A. British people like that kind of food.", "B. There aren’t any local people there."] },
+                            { q: "Hugh says that the British tourists he saw were", opts: ["A. friendly with him.", "B. talking loudly."] },
+                            { q: "Hugh says that watching British TV shows means that he", opts: ["A. is familiar with the way British people talk.", "B. doesn’t like British people."] },
+                            { q: "Emma says that when she went to the UK,", opts: ["A. she had a good relationship with people.", "B. not all the people were strange."] },
+                            { q: "Emma says that some American tourists", opts: ["A. don’t like traveling.", "B. only think about themselves."] },
+                            { q: "Emma believes that", opts: ["A. not all people from one country are the same.", "B. Americans shouldn’t go to other countries."] }
+                        ];
+                        act2Qs.forEach((item, i) => {
+                            document.write(`
+                                <div class="radio-group bg-slate-800/40 p-5 rounded-lg border border-slate-700 transition-colors">
+                                    <p class="text-slate-200 mb-3 font-medium">${i+1}. ${item.q}</p>
+                                    <div class="flex flex-col gap-2">
+                                        <label class="flex items-center gap-3 cursor-pointer p-2 rounded hover:bg-slate-700/50 transition-colors">
+                                            <input type="radio" name="act2-q${i+1}" value="A" class="form-radio text-cyan-500">
+                                            <span class="text-slate-300">${item.opts[0]}</span>
+                                        </label>
+                                        <label class="flex items-center gap-3 cursor-pointer p-2 rounded hover:bg-slate-700/50 transition-colors">
+                                            <input type="radio" name="act2-q${i+1}" value="B" class="form-radio text-cyan-500">
+                                            <span class="text-slate-300">${item.opts[1]}</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+                
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act2" class="text-sm"></div>
+                    <button id="btn-check-act2" onclick="checkAnswers('act2')" class="bg-slate-700 hover:bg-slate-600 border border-cyan-500/50 text-cyan-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-3" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-purple-900/50 flex items-center justify-center border border-purple-500 text-purple-400">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 3: Reading Part 1</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-4"><i class="fa-solid fa-circle-info text-purple-500 mr-2"></i><strong>Instructions:</strong> Read the article. Match the words with the information.</p>
+
+                <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-600 mb-8 shadow-inner h-64 overflow-y-auto">
+                    <h3 class="text-xl font-bold text-center mb-4 text-purple-300">Does the weather affect your personality?</h3>
+                    <div class="text-slate-300 space-y-4 leading-relaxed text-sm sm:text-base">
+                        <p>Most people have beliefs about people from other countries. It’s not uncommon, for example, to find people who believe the British are polite, but cold and unfriendly. On the other hand, people from Australia might be considered to be more lively and generous.</p>
+                        <p>One rather common stereotype is that the weather has a deep effect on people’s personalities. People from colder countries are said to be less friendly than those from warmer ones. After all, Britain is a generally a colder, rainier place than Australia, which might seem to prove the stereotype correct. It is certainly true that the weather can have a strong impact on what people can do. In colder, darker periods, people end up spending more time indoors and perhaps concentrating more on things like work or TV. Sunnier, warmer climates allow people to create more open architecture and get used to socializing outdoors. All the same, it’s another matter to say that all people living in such conditions have the same personality.</p>
+                        <p>Research has been carried out, aiming to find out whether these stereotypes are true. The findings suggest that, actually, the climate probably has no real effect on the personalities of people in different countries. However, it has a great deal of influence on how we feel about people from different countries. Most of this is language-based. For example, weather-related words such as cold, dark, and icy can easily describe people, too. It is easy to connect words like sunny and hot to lively, generous, and warm.</p>
+                        <p>In the research, several people were interviewed and asked how they felt about other people from a range of different countries. People from hotter countries were thought to be warmer, livelier, and more exciting. They also thought that people from warmer countries were easier to trust and more open-minded. In contrast, people from colder countries were thought to be more unfriendly, but more businesslike and probably wealthier.</p>
+                        <p>There is little reason, however, to believe that these stereotypes are based on fact. For example, the research showed that most cultures thought of Italians as being a warm, lively culture. However, people from the south of Italy viewed northern Italians as being cold. What we should probably learn from this is that southern Italians are not necessarily describing people, but how they feel about the climate that those people live in.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Options Bank -->
+                    <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700 h-fit">
+                        <h4 class="text-purple-400 font-bold mb-3 border-b border-slate-700 pb-2">Information Options</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li><strong class="text-white">A.</strong> have differently designed buildings</li>
+                            <li><strong class="text-white">B.</strong> thought to be unfriendly</li>
+                            <li><strong class="text-white">C.</strong> more fun to be with</li>
+                            <li><strong class="text-white">D.</strong> bad weather</li>
+                            <li><strong class="text-white">E.</strong> thought to be polite</li>
+                            <li><strong class="text-white">F.</strong> have more money</li>
+                            <li><strong class="text-white">G.</strong> people match these with personalities</li>
+                            <li><strong class="text-white">H.</strong> allow people to work harder</li>
+                        </ul>
+                    </div>
+
+                    <!-- Questions -->
+                    <div class="space-y-3">
+                        <script>
+                            const act3Qs = ["Britain", "cold countries", "warm countries", "weather-related words", "people from warmer countries", "people from colder countries", "people from northern Italy"];
+                            act3Qs.forEach((q, i) => {
+                                document.write(`
+                                    <div class="flex items-center justify-between bg-slate-800/40 p-3 rounded border border-slate-700">
+                                        <span class="text-slate-200 text-sm sm:text-base">${i+1}. ${q}</span>
+                                        <select id="act3-q${i+1}" class="input-futuristic rounded p-1 w-20 text-center font-bold">
+                                            <option value="">-</option>
+                                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                            <option value="G">G</option><option value="H">H</option>
+                                        </select>
+                                    </div>
+                                `);
+                            });
+                        </script>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act3" class="text-sm"></div>
+                    <button id="btn-check-act3" onclick="checkAnswers('act3')" class="bg-slate-700 hover:bg-slate-600 border border-purple-500/50 text-purple-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-4" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-purple-900/50 flex items-center justify-center border border-purple-500 text-purple-400">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 4: Reading Part 2</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-6"><i class="fa-solid fa-circle-info text-purple-500 mr-2"></i><strong>Instructions:</strong> Based on the article from Activity 3, decide if the sentences are True (T) or False (F).</p>
+
+                <div class="space-y-4">
+                    <script>
+                        const act4Qs = [
+                            "A stereotype of Australian people is that they are less generous than British people.",
+                            "People from countries with cold weather are said to be less friendly than people from other places.",
+                            "The article suggests that concentrating on work is easier in hot countries.",
+                            "Research shows that climate has less of an effect on personality than most people believe.",
+                            "The language people use to talk about weather is often used to talk about people.",
+                            "In the research, people thought they could trust people from cold countries more than from hot countries.",
+                            "People from colder countries were thought to have less money because they were not so happy.",
+                            "The article concludes that when people are describing people from other countries, sometimes they are just talking about their feelings about the weather."
+                        ];
+                        act4Qs.forEach((q, i) => {
+                            document.write(`
+                                <div class="radio-group flex flex-col md:flex-row md:items-center justify-between bg-slate-800/40 p-4 rounded-lg border border-slate-700 gap-4">
+                                    <span class="text-slate-200 flex-1 text-sm sm:text-base">${i+1}. ${q}</span>
+                                    <div class="flex gap-4 shrink-0 bg-slate-900/50 p-2 rounded">
+                                        <label class="flex items-center gap-2 cursor-pointer">
+                                            <input type="radio" name="act4-q${i+1}" value="True" class="form-radio text-purple-500"> 
+                                            <span class="text-slate-300 font-medium">True</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer">
+                                            <input type="radio" name="act4-q${i+1}" value="False" class="form-radio text-purple-500"> 
+                                            <span class="text-slate-300 font-medium">False</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act4" class="text-sm"></div>
+                    <button id="btn-check-act4" onclick="checkAnswers('act4')" class="bg-slate-700 hover:bg-slate-600 border border-purple-500/50 text-purple-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-5" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-emerald-900/50 flex items-center justify-center border border-emerald-500 text-emerald-400">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 5: Writing</h2>
+                </div>
+                
+                <div class="bg-slate-800/60 p-5 rounded-xl border border-slate-600 mb-6">
+                    <p class="text-slate-300 mb-3 text-sm sm:text-base"><i class="fa-solid fa-circle-info text-emerald-500 mr-2"></i><strong>Instructions:</strong> Write an article about people from your country (80–100 words). Use the questions and ideas below to help you.</p>
+                    <ul class="list-disc pl-8 text-slate-400 text-sm space-y-1 mb-3">
+                        <li>How would you describe people from your country?</li>
+                        <li>Do you think most people are like that?</li>
+                        <li>What do people from other countries usually think about the people from your country?</li>
+                        <li>Why do they think this?</li>
+                    </ul>
+                    <p class="text-xs text-emerald-500 font-mono">* Check for spelling, capitalization, punctuation, and grammar. (Max 20 points)</p>
+                </div>
+
+                <div class="relative">
+                    <textarea id="act5-text" rows="8" class="input-futuristic w-full p-4 rounded-xl resize-none text-base leading-relaxed" placeholder="Start typing your article here..."></textarea>
+                    <div class="absolute bottom-4 right-4 text-xs text-slate-500 font-mono" id="wordCount">0 words</div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center">
+                    <div class="text-xs text-slate-500 max-w-xs italic hidden sm:block">Note: Score will be estimated based on length and basic structure analysis.</div>
+                    <div class="flex items-center gap-4">
+                        <div id="feedback-act5" class="text-sm"></div>
+                        <button id="btn-check-act5" onclick="checkAnswers('act5')" class="bg-slate-700 hover:bg-slate-600 border border-emerald-500/50 text-emerald-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-robot"></i> Auto-Grade
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <script>
+                // Live word count
+                document.getElementById('act5-text').addEventListener('input', function() {
+                    const text = this.value.trim();
+                    const count = text ? text.split(/\s+/).length : 0;
+                    const counter = document.getElementById('wordCount');
+                    counter.innerText = `${count} words`;
+                    if(count >= 80 && count <= 100) counter.classList.replace('text-slate-500', 'text-emerald-500');
+                    else counter.classList.replace('text-emerald-500', 'text-slate-500');
+                });
+            </script>
+        </section>
+
+        <!-- Step 6: Vocab 1 -->
+        <section id="step-6" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-pink-900/50 flex items-center justify-center border border-pink-500 text-pink-400">
+                        <i class="fa-solid fa-spell-check"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 6: Vocabulary Part 1</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-6"><i class="fa-solid fa-circle-info text-pink-500 mr-2"></i><strong>Instructions:</strong> Select the correct phrasal verbs to complete the sentences.</p>
+
+                <div class="space-y-4 text-slate-200 text-lg leading-loose">
+                    <script>
+                        const act6Data = [
+                            {pre: "1. Martha", opts: ["showed up", "took up"], post: "running to try to lose some weight."},
+                            {pre: "2. Did Lisa", opts: ["find out", "show up"], post: "for her interview today?"},
+                            {pre: "3. I don’t want to go, but I don’t know how to", opts: ["give up", "turn down"], post: "the invitation."},
+                            {pre: "4. Rita felt tired, but she", opts: ["ended up", "kept on"], post: "swimming."},
+                            {pre: "5. This is much too difficult, so I’m", opts: ["setting off", "giving up"], post: "now."}
+                        ];
+                        act6Data.forEach((item, i) => {
+                            document.write(`
+                                <div class="bg-slate-800/40 p-4 rounded border border-slate-700">
+                                    ${item.pre}
+                                    <select id="act6-q${i+1}" class="input-futuristic rounded px-2 py-1 mx-2 text-pink-300 font-bold border-pink-500/30">
+                                        <option value="">...</option>
+                                        <option value="${item.opts[0]}">${item.opts[0]}</option>
+                                        <option value="${item.opts[1]}">${item.opts[1]}</option>
+                                    </select>
+                                    ${item.post}
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act6" class="text-sm"></div>
+                    <button id="btn-check-act6" onclick="checkAnswers('act6')" class="bg-slate-700 hover:bg-slate-600 border border-pink-500/50 text-pink-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 7: Vocab 2 -->
+        <section id="step-7" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-pink-900/50 flex items-center justify-center border border-pink-500 text-pink-400">
+                        <i class="fa-solid fa-spell-check"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 7: Vocabulary Part 2</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-6"><i class="fa-solid fa-circle-info text-pink-500 mr-2"></i><strong>Instructions:</strong> Match the definitions with the adjectives.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Definitions -->
+                    <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                        <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+                            <li><strong class="text-white bg-slate-700 px-2 py-1 rounded mr-2">A</strong> willing to give things to others</li>
+                            <li><strong class="text-white bg-slate-700 px-2 py-1 rounded mr-2">B</strong> well-behaved</li>
+                            <li><strong class="text-white bg-slate-700 px-2 py-1 rounded mr-2">C</strong> loving and friendly</li>
+                            <li><strong class="text-white bg-slate-700 px-2 py-1 rounded mr-2">D</strong> behaving in a way that upsets people</li>
+                            <li><strong class="text-white bg-slate-700 px-2 py-1 rounded mr-2">E</strong> caring only about yourself</li>
+                        </ul>
+                    </div>
+
+                    <!-- Adjectives -->
+                    <div class="space-y-3">
+                        <script>
+                            const act7Qs = ["selfish", "rude", "warm", "generous", "polite"];
+                            act7Qs.forEach((q, i) => {
+                                document.write(`
+                                    <div class="flex items-center justify-between bg-slate-800/40 p-3 rounded border border-slate-700">
+                                        <span class="text-slate-200 font-medium text-lg">${i+1}. ${q}</span>
+                                        <select id="act7-q${i+1}" class="input-futuristic rounded p-1 w-20 text-center font-bold text-pink-300 border-pink-500/30">
+                                            <option value="">-</option>
+                                            <option value="A">A</option><option value="B">B</option>
+                                            <option value="C">C</option><option value="D">D</option>
+                                            <option value="E">E</option>
+                                        </select>
+                                    </div>
+                                `);
+                            });
+                        </script>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act7" class="text-sm"></div>
+                    <button id="btn-check-act7" onclick="checkAnswers('act7')" class="bg-slate-700 hover:bg-slate-600 border border-pink-500/50 text-pink-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 8: Vocab 3 -->
+        <section id="step-8" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-pink-900/50 flex items-center justify-center border border-pink-500 text-pink-400">
+                        <i class="fa-solid fa-spell-check"></i>
+                    </div>
+                    <!-- User specifically named this Activity 6: Vocabulary Part 3, preserving title formatting requested but keeping internal sequence correct -->
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 6: Vocabulary Part 3</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-4"><i class="fa-solid fa-circle-info text-pink-500 mr-2"></i><strong>Instructions:</strong> Complete the sentences with the words in the list.</p>
+                <div class="bg-slate-900/50 border border-pink-500/30 text-pink-300 p-3 rounded-lg mb-6 text-center font-mono text-sm sm:text-base">
+                    all the time | all the same | all the same | first of all | after all
+                </div>
+
+                <div class="space-y-4 text-slate-200 text-base sm:text-lg leading-loose">
+                    <script>
+                        const act8Data = [
+                            {pre: "1.", post: "I’m going to have a shower. Then I’m going to have breakfast."},
+                            {pre: "2. He’s not an expert yet –", post: "he’s only had two lessons."},
+                            {pre: "3. I see my grandma", post: "– everyday, to be exact."},
+                            {pre: "4. No, I don’t think people are", post: "."},
+                            {pre: "5. I know your flight doesn’t take off until this afternoon.", post: ", you should be ready to leave in an hour."}
+                        ];
+                        const opts8 = `<option value="">...</option><option value="First of all">First of all</option><option value="after all">after all</option><option value="all the time">all the time</option><option value="all the same">all the same</option><option value="All the same">All the same</option>`;
+                        
+                        act8Data.forEach((item, i) => {
+                            document.write(`
+                                <div class="bg-slate-800/40 p-4 rounded border border-slate-700">
+                                    ${item.pre}
+                                    <select id="act8-q${i+1}" class="input-futuristic rounded px-2 py-1 mx-2 text-pink-300 font-bold border-pink-500/30 w-36 sm:w-48 text-sm">
+                                        ${opts8}
+                                    </select>
+                                    ${item.post}
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act8" class="text-sm"></div>
+                    <button id="btn-check-act8" onclick="checkAnswers('act8')" class="bg-slate-700 hover:bg-slate-600 border border-pink-500/50 text-pink-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 9: Grammar 1 -->
+        <section id="step-9" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-amber-900/50 flex items-center justify-center border border-amber-500 text-amber-400">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 6: Grammar Part 1</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-6"><i class="fa-solid fa-circle-info text-amber-500 mr-2"></i><strong>Instructions:</strong> Select the correct words to complete the sentences.</p>
+
+                <div class="space-y-4 text-slate-200 text-lg leading-loose">
+                    <script>
+                        const act9Data = [
+                            {pre: "1. Are you", opts: ["made", "allowed to"], post: "stay up late on weekends?"},
+                            {pre: "2. They won’t", opts: ["allow you to", "make you"], post: "enter the building without a ticket."},
+                            {pre: "3. Why don’t you", opts: ["make", "let"], post: "me look after your cat? I really don’t mind."},
+                            {pre: "4. She didn’t", opts: ["make me", "allow me to"], post: "cook dinner – I chose to do it myself."},
+                            {pre: "5. Please", opts: ["let", "make"], post: "me take ballet lessons."}
+                        ];
+                        act9Data.forEach((item, i) => {
+                            document.write(`
+                                <div class="bg-slate-800/40 p-4 rounded border border-slate-700">
+                                    ${item.pre}
+                                    <select id="act9-q${i+1}" class="input-futuristic rounded px-2 py-1 mx-2 text-amber-300 font-bold border-amber-500/30">
+                                        <option value="">...</option>
+                                        <option value="${item.opts[0]}">${item.opts[0]}</option>
+                                        <option value="${item.opts[1]}">${item.opts[1]}</option>
+                                    </select>
+                                    ${item.post}
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act9" class="text-sm"></div>
+                    <button id="btn-check-act9" onclick="checkAnswers('act9')" class="bg-slate-700 hover:bg-slate-600 border border-amber-500/50 text-amber-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 10: Grammar 2 -->
+        <section id="step-10" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-amber-900/50 flex items-center justify-center border border-amber-500 text-amber-400">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 6: Grammar Part 2</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-6"><i class="fa-solid fa-circle-info text-amber-500 mr-2"></i><strong>Instructions:</strong> Complete the text with the correct forms of <em>make, let</em> or <em>allow to</em>.</p>
+
+                <div class="bg-slate-800/60 p-6 rounded-xl border border-slate-600 leading-relaxed text-slate-200 text-lg">
+                    <p class="indent-8 mb-4">Every year, my sister and I go to Summer soccer camp. We set off really early in the morning and travel all day to get there. Summer soccer camp is fun but hard work. The coaches make us train really hard! We aren’t (1) <select id="act10-q1" class="input-futuristic rounded px-1 text-sm text-amber-300 font-bold border-amber-500/30 inline-block w-24"><option value="">...</option><option value="allow">allow</option><option value="allowed to">allowed to</option><option value="make">make</option><option value="let">let</option></select> stay in bed in the morning.</p>
+                    <p class="mb-4">They (2) <select id="act10-q2" class="input-futuristic rounded px-1 text-sm text-amber-300 font-bold border-amber-500/30 inline-block w-24"><option value="">...</option><option value="allow">allow</option><option value="allowed to">allowed to</option><option value="make">make</option><option value="let">let</option></select> us get up at 7 o’clock and run 4 km. After breakfast, they (3) <select id="act10-q3" class="input-futuristic rounded px-1 text-sm text-amber-300 font-bold border-amber-500/30 inline-block w-24"><option value="">...</option><option value="allow">allow</option><option value="allowed to">allowed to</option><option value="make">make</option><option value="let">let</option></select> us rest for half an hour, then they (4) <select id="act10-q4" class="input-futuristic rounded px-1 text-sm text-amber-300 font-bold border-amber-500/30 inline-block w-24"><option value="">...</option><option value="allow">allow</option><option value="allowed to">allowed to</option><option value="make">make</option><option value="let">let</option></select> us practice for the rest of the day.</p>
+                    <p>After 8 p.m., they (5) <select id="act10-q5" class="input-futuristic rounded px-1 text-sm text-amber-300 font-bold border-amber-500/30 inline-block w-24"><option value="">...</option><option value="allow">allow</option><option value="allowed to">allowed to</option><option value="make">make</option><option value="let">let</option></select> us to do what we want – but all I want to do is sleep!</p>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act10" class="text-sm"></div>
+                    <button id="btn-check-act10" onclick="checkAnswers('act10')" class="bg-slate-700 hover:bg-slate-600 border border-amber-500/50 text-amber-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 11: Grammar 3 -->
+        <section id="step-11" class="step-container hidden">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-amber-900/50 flex items-center justify-center border border-amber-500 text-amber-400">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold heading-font text-white">Activity 6: Grammar Part 3</h2>
+                </div>
+                
+                <p class="text-slate-300 mb-6"><i class="fa-solid fa-circle-info text-amber-500 mr-2"></i><strong>Instructions:</strong> Complete the sentences with correct forms of <em>(not) be</em> or <em>(not) get used to</em>. Type your answers carefully.</p>
+
+                <div class="space-y-4 text-slate-200 text-lg leading-loose">
+                    <script>
+                        const act11Data = [
+                            {pre: "1. I don’t think I’ll ever", post: "the little buttons on this new phone."},
+                            {pre: "2. Don’t worry about calling Dana at this time – she", post: "people phoning her late at night."},
+                            {pre: "3. Living in the city was difficult at first. People seemed cold and unfriendly, but eventually I", post: "it."},
+                            {pre: "4. Jack likes washing the dishes himself. He", post: "a dishwasher."},
+                            {pre: "5. They’ve lived in a caravan for two months, and they still", post: "it."}
+                        ];
+                        act11Data.forEach((item, i) => {
+                            document.write(`
+                                <div class="bg-slate-800/40 p-4 rounded border border-slate-700">
+                                    ${item.pre}
+                                    <input type="text" id="act11-q${i+1}" class="input-futuristic rounded px-2 py-1 mx-2 text-amber-300 font-bold border-amber-500/30 text-center w-36 text-sm" placeholder="type answer">
+                                    ${item.post}
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+
+                <div class="mt-8 flex justify-end items-center gap-4">
+                    <div id="feedback-act11" class="text-sm"></div>
+                    <button id="btn-check-act11" onclick="checkAnswers('act11')" class="bg-slate-700 hover:bg-slate-600 border border-amber-500/50 text-amber-400 px-6 py-2 rounded-full transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-12" class="step-container hidden">
+            <div class="glass-panel rounded-2xl overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 p-8 text-center border-b border-cyan-500/30">
+                    <i class="fa-solid fa-award text-6xl text-cyan-400 mb-4 drop-shadow-[0_0_15px_rgba(6,182,212,0.8)]"></i>
+                    <h2 class="text-3xl md:text-4xl font-bold heading-font text-white mb-2">Exam Results</h2>
+                    <p class="text-slate-300 text-lg" id="resultNameDate">Student Name - Date</p>
+                </div>
+                
+                <div class="p-6 sm:p-8">
+                    <!-- Score Summary -->
+                    <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-12">
+                        <div class="w-48 h-48 relative flex-shrink-0">
+                            <canvas id="overallDoughnutChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-2">
+                                <span class="text-3xl font-bold text-white heading-font" id="totalScoreText">0%</span>
+                                <span class="text-xs text-slate-400 uppercase tracking-widest">Overall</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800/60 p-6 rounded-xl border border-slate-700 flex-1 w-full">
+                            <h3 class="text-xl font-bold text-cyan-400 mb-4 border-b border-slate-700 pb-2">Score Breakdown</h3>
+                            <div class="h-48">
+                                <canvas id="resultsBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations List -->
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-700 shadow-inner">
+                        <h3 class="text-xl font-bold text-purple-400 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye"></i> Personalized Action Plan
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-6">Based on your performance across all sections, here are 8 specific recommendations to help you improve your English proficiency:</p>
+                        
+                        <div id="recommendationsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <button onclick="reviewExam()" class="bg-slate-700 hover:bg-slate-600 text-white px-8 py-3 rounded-full font-bold shadow-md transition-all">
+                            <i class="fa-solid fa-backward-step mr-2"></i> Review Activities
+                        </button>
+                        <button onclick="window.print()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-8 py-3 rounded-full font-bold shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all">
+                            <i class="fa-solid fa-print mr-2"></i> Print / Save Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Navigation -->
+        <div id="nav-buttons" class="mt-6 flex justify-between items-center bg-slate-900/80 p-4 rounded-xl border border-slate-700 backdrop-blur-sm sticky bottom-4 z-30">
+            <button id="prevBtn" onclick="handlePrev()" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 px-5 py-2 rounded-full transition-all flex items-center gap-2 shadow-md">
+                <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <div class="flex-1"></div> <!-- spacer -->
+            <button id="nextBtn" onclick="handleNext()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all flex items-center gap-2">
+                Start Exam <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Custom Error Modal -->
+        <div id="errorModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 backdrop-blur-sm">
+            <div class="glass-panel p-8 rounded-2xl max-w-sm w-full text-center border-red-500/50 shadow-[0_0_30px_rgba(239,68,68,0.3)] transform transition-transform scale-95" id="errorModalContent">
+                <div class="w-16 h-16 bg-red-900/50 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500">
+                    <i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Attention Required</h3>
+                <p id="errorMessage" class="text-slate-300 mb-8 leading-relaxed"></p>
+                <button onclick="closeError()" class="bg-red-600 hover:bg-red-500 text-white px-8 py-2 rounded-full font-bold transition-all shadow-[0_0_10px_rgba(239,68,68,0.5)] w-full">Understood</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // System State
+        const state = {
+            step: 0,
+            maxSteps: 12, // 0 to 12 (12 is results)
+            userInfo: { name: '', date: '' },
+            checked: {
+                act1: false, act2: false, act3: false, act4: false, act5: false,
+                act6: false, act7: false, act8: false, act9: false, act10: false, act11: false
+            },
+            scores: {
+                listening: { earned: 0, max: 15 }, // Act 1 (8) + Act 2 (7)
+                reading: { earned: 0, max: 15 },   // Act 3 (7) + Act 4 (8)
+                writing: { earned: 0, max: 20 },   // Act 5 (20)
+                vocabulary: { earned: 0, max: 20 },// Act 6(5) + Act 7(5) + Act 8(10)
+                grammar: { earned: 0, max: 20 }    // Act 9(5) + Act 10(5) + Act 11(10)
+            }
+        };
+
+        // Answer Keys
+        const keys = {
+            act1: ['H', 'H', 'E', 'H', 'E', 'H', 'E', 'E'],
+            act2: ['B', 'A', 'A', 'A', 'A', 'B', 'A'],
+            act3: ['D', 'H', 'A', 'G', 'C', 'F', 'B'],
+            act4: ['False', 'True', 'False', 'True', 'True', 'True', 'False', 'True'],
+            act6: ['took up', 'show up', 'turn down', 'kept on', 'giving up'],
+            act7: ['E', 'D', 'C', 'A', 'B'],
+            act8: ['First of all', 'after all', 'all the time', 'all the same', 'All the same'],
+            act9: ['allowed to', 'allow you to', 'let', 'make me', 'let'],
+            act10: ['allowed to', 'make', 'let', 'make', 'allow'],
+            act11: ['get used to', 'is used to', 'got used to', "isn't used to", "aren't used to"]
+        };
+
+        const pointValues = { act1:1, act2:1, act3:1, act4:1, act6:1, act7:1, act8:2, act9:1, act10:1, act11:2 };
+
+        // Initialization
+        window.onload = () => {
+            showStep(0);
+        };
+
+        // Navigation Logic
+        function handleNext() {
+            if (state.step === 0) {
+                const name = document.getElementById('studentName').value.trim();
+                const date = document.getElementById('examDate').value;
+                if (!name || !date) {
+                    showError("Please enter your full name and select an exam date to proceed.");
+                    return;
+                }
+                state.userInfo.name = name;
+                state.userInfo.date = date;
+            }
+
+            if (state.step === 11) {
+                // Submit action
+                compileResults();
+                state.step++;
+                showStep(state.step);
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } else if (state.step < state.maxSteps) {
+                state.step++;
+                showStep(state.step);
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        function handlePrev() {
+            if (state.step > 0) {
+                state.step--;
+                showStep(state.step);
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        function reviewExam() {
+            state.step = 1;
+            document.getElementById('nav-buttons').classList.remove('hidden');
+            showStep(state.step);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function showStep(index) {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${index}`).classList.remove('hidden');
+            
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (index === 0) {
+                prevBtn.classList.add('hidden');
+                nextBtn.innerHTML = 'Start Exam <i class="fa-solid fa-arrow-right ml-2"></i>';
+                nextBtn.className = 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all flex items-center gap-2';
+            } else if (index === state.maxSteps) {
+                document.getElementById('nav-buttons').classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+                if (index === 11) {
+                    nextBtn.innerHTML = 'Submit Exam <i class="fa-solid fa-flag-checkered ml-2"></i>';
+                    nextBtn.className = 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-6 py-2 rounded-full font-bold shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all flex items-center gap-2';
+                } else {
+                    nextBtn.innerHTML = 'Next Activity <i class="fa-solid fa-arrow-right ml-2"></i>';
+                    nextBtn.className = 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all flex items-center gap-2';
+                }
+            }
+
+            // Update Progress Bar
+            const progress = (index / (state.maxSteps - 1)) * 100;
+            const safeProgress = progress > 100 ? 100 : progress;
+            document.getElementById('progressBar').style.width = `${safeProgress}%`;
+            document.getElementById('progressText').innerText = index === 12 ? '100% Completed' : `Activity ${index} of 11`;
+            if(index === 0) document.getElementById('progressText').innerText = '0% Completed';
+        }
+
+        function markElement(el, isCorrect, correctAns, isSelect = false) {
+            el.disabled = true;
+            if (isCorrect) {
+                el.classList.add('border-green-500', 'text-green-400', 'bg-green-900/20');
+                if(!el.classList.contains('border-cyan-500/30')) el.style.borderColor = '#22c55e'; // force color if tailwind overridden
+            } else {
+                el.classList.add('border-red-500', 'text-red-400', 'bg-red-900/20');
+                el.style.borderColor = '#ef4444';
+                const span = document.createElement('span');
+                span.className = 'text-green-400 ml-2 text-xs font-bold whitespace-nowrap bg-green-900/40 px-2 py-1 rounded';
+                span.innerHTML = `<i class="fa-solid fa-check mr-1"></i>${correctAns}`;
+                el.parentNode.insertBefore(span, el.nextSibling);
+            }
+        }
+
+        function markRadioGroup(name, isCorrect, correctAns) {
+            const radios = document.getElementsByName(name);
+            radios.forEach(r => r.disabled = true);
+            const container = radios[0].closest('.radio-group');
+            if (isCorrect) {
+                container.classList.add('border-l-4', 'border-l-green-500', 'bg-green-900/10');
+            } else {
+                container.classList.add('border-l-4', 'border-l-red-500', 'bg-red-900/10');
+                const div = document.createElement('div');
+                div.className = 'text-green-400 mt-2 text-sm font-bold bg-green-900/30 p-2 rounded inline-block';
+                div.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Correct: ${correctAns}`;
+                container.appendChild(div);
+            }
+        }
+
+        function checkAnswers(actId) {
+            if (state.checked[actId]) return;
+            let earned = 0;
+            let maxScore = 0;
+
+            if (actId === 'act5') {
+                // Writing Grading Logic
+                const text = document.getElementById('act5-text').value.trim();
+                let score = 0;
+                let feedback = [];
+                const wordCount = text ? text.split(/\s+/).length : 0;
+
+                if (wordCount === 0) {
+                    feedback.push("No text entered.");
+                } else {
+                    score += 5; // Attempt points
+                    if (wordCount >= 80 && wordCount <= 120) { score += 10; feedback.push("Excellent length."); }
+                    else if (wordCount >= 50) { score += 5; feedback.push("A bit short, but acceptable effort."); }
+                    else { score += 2; feedback.push("Too short. Aim for 80-100 words."); }
+
+                    const sentences = text.split(/[.?!]+/);
+                    let capErrors = 0;
+                    sentences.forEach(s => {
+                        let trimmed = s.trim();
+                        if (trimmed.length > 0 && trimmed[0] !== trimmed[0].toUpperCase()) capErrors++;
+                    });
+                    if (capErrors === 0) { score += 5; feedback.push("Good basic capitalization."); }
+                    else { score += Math.max(0, 5 - capErrors); feedback.push(`Found ~${capErrors} capitalization issues.`); }
+                }
+                
+                earned = Math.min(20, score);
+                state.scores.writing.earned += earned;
+                
+                const el = document.getElementById('act5-text');
+                el.disabled = true;
+                el.classList.add('border-emerald-500', 'bg-emerald-900/10');
+                const fbDiv = document.createElement('div');
+                fbDiv.className = 'mt-3 p-3 bg-slate-800 rounded border border-emerald-500/30 text-sm';
+                fbDiv.innerHTML = `<strong class="text-emerald-400">Score Estimate: ${earned}/20</strong><br><span class="text-slate-300">${feedback.join(" ")}</span>`;
+                el.parentNode.insertBefore(fbDiv, el.nextSibling);
+
+            } else {
+                // Standard Logic
+                const qKeys = keys[actId];
+                const pts = pointValues[actId];
+                maxScore = qKeys.length * pts;
+
+                for (let i = 0; i < qKeys.length; i++) {
+                    const qNum = i + 1;
+                    const correctAns = qKeys[i];
+                    
+                    if (actId === 'act2' || actId === 'act4') { // Radios
+                        const radios = document.getElementsByName(`${actId}-q${qNum}`);
+                        let userVal = null;
+                        radios.forEach(r => { if(r.checked) userVal = r.value; });
+                        const isCorrect = userVal === correctAns;
+                        if (isCorrect) earned += pts;
+                        markRadioGroup(`${actId}-q${qNum}`, isCorrect, correctAns);
+                    } else { // Selects or Texts
+                        const el = document.getElementById(`${actId}-q${qNum}`);
+                        if(!el) continue; // safety
+                        const userVal = el.value.trim();
+                        // Special handling for text inputs in act11 to be forgiving
+                        let isCorrect = false;
+                        if(actId === 'act11') {
+                            const normalizedUser = userVal.toLowerCase().replace(/['’´]/g, "'");
+                            const normalizedKey = correctAns.toLowerCase().replace(/['’´]/g, "'");
+                            isCorrect = normalizedUser === normalizedKey;
+                        } else if (actId === 'act8') {
+                            isCorrect = userVal.toLowerCase() === correctAns.toLowerCase();
+                        } else {
+                            isCorrect = userVal === correctAns;
+                        }
+                        
+                        if (isCorrect) earned += pts;
+                        markElement(el, isCorrect, correctAns, el.tagName === 'SELECT');
+                    }
+                }
+
+                // Add to category
+                if(['act1','act2'].includes(actId)) state.scores.listening.earned += earned;
+                if(['act3','act4'].includes(actId)) state.scores.reading.earned += earned;
+                if(['act6','act7','act8'].includes(actId)) state.scores.vocabulary.earned += earned;
+                if(['act9','act10','act11'].includes(actId)) state.scores.grammar.earned += earned;
+            }
+
+            state.checked[actId] = true;
+            
+            // Hide button, show text
+            document.getElementById(`btn-check-${actId}`).classList.add('hidden');
+            let maxStr = actId === 'act5' ? 20 : maxScore;
+            document.getElementById(`feedback-${actId}`).innerHTML = `<div class="bg-slate-800 border border-slate-600 px-4 py-2 rounded-full text-slate-300 font-bold"><span class="text-green-400"><i class="fa-solid fa-check-circle mr-2"></i>Checked</span> | Score: <span class="text-cyan-400">${earned}</span> / ${maxStr}</div>`;
+        }
+
+        function compileResults() {
+            // Auto-check any missed sections
+            const acts = ['act1','act2','act3','act4','act5','act6','act7','act8','act9','act10','act11'];
+            acts.forEach(act => {
+                if(!state.checked[act]) checkAnswers(act);
+            });
+
+            // Set Header
+            document.getElementById('resultNameDate').innerHTML = `<i class="fa-solid fa-user mr-2 text-slate-400"></i><strong class="text-white">${state.userInfo.name}</strong> &nbsp;|&nbsp; <i class="fa-solid fa-calendar mr-2 text-white"></i>${state.userInfo.date}`;
+
+            // Calculate Totals
+            let totalEarned = 0;
+            let totalMax = 0;
+            for(let cat in state.scores) {
+                totalEarned += state.scores[cat].earned;
+                totalMax += state.scores[cat].max;
+            }
+            
+            const totalPct = Math.round((totalEarned / totalMax) * 100);
+            document.getElementById('totalScoreText').innerText = `${totalPct}%`;
+
+            // Draw Charts
+            renderCharts(totalEarned, totalMax);
+            
+            // Generate Recommendations
+            generateRecommendations(totalPct);
+        }
+
+        function renderCharts(totalEarned, totalMax) {
+            // Doughnut Chart
+            const ctxDoughnut = document.getElementById('overallDoughnutChart').getContext('2d');
+            new Chart(ctxDoughnut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Earned', 'Lost'],
+                    datasets: [{
+                        data: [totalEarned, totalMax - totalEarned],
+                        backgroundColor: ['rgba(6, 182, 212, 0.8)', 'rgba(30, 41, 59, 0.8)'],
+                        borderColor: ['rgba(6, 182, 212, 1)', 'rgba(71, 85, 105, 0.5)'],
+                        borderWidth: 2,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    cutout: '75%',
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    animation: { animateScale: true, animateRotate: true }
+                }
+            });
+
+            // Bar Chart
+            const pcts = [
+                (state.scores.listening.earned / state.scores.listening.max) * 100,
+                (state.scores.reading.earned / state.scores.reading.max) * 100,
+                (state.scores.writing.earned / state.scores.writing.max) * 100,
+                (state.scores.vocabulary.earned / state.scores.vocabulary.max) * 100,
+                (state.scores.grammar.earned / state.scores.grammar.max) * 100
+            ];
+
+            const ctxBar = document.getElementById('resultsBarChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Listening', 'Reading', 'Writing', 'Vocabulary', 'Grammar'],
+                    datasets: [{
+                        label: 'Score %',
+                        data: pcts,
+                        backgroundColor: [
+                            'rgba(6, 182, 212, 0.6)', 'rgba(168, 85, 247, 0.6)', 
+                            'rgba(16, 185, 129, 0.6)', 'rgba(236, 72, 153, 0.6)', 'rgba(245, 158, 11, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgb(6, 182, 212)', 'rgb(168, 85, 247)', 
+                            'rgb(16, 185, 129)', 'rgb(236, 72, 153)', 'rgb(245, 158, 11)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { 
+                            beginAtZero: true, max: 100,
+                            grid: { color: 'rgba(71, 85, 105, 0.2)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#e2e8f0', font: { family: 'Space Grotesk' } }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function generateRecommendations(totalPct) {
+            const recs = [];
+            const pcts = {
+                listening: (state.scores.listening.earned / state.scores.listening.max) * 100,
+                reading: (state.scores.reading.earned / state.scores.reading.max) * 100,
+                writing: (state.scores.writing.earned / state.scores.writing.max) * 100,
+                vocabulary: (state.scores.vocabulary.earned / state.scores.vocabulary.max) * 100,
+                grammar: (state.scores.grammar.earned / state.scores.grammar.max) * 100
+            };
+
+            // 1. General Overall
+            if(totalPct >= 80) recs.push("Excellent overall performance! Maintain your current study habits and challenge yourself with advanced native materials.");
+            else if(totalPct >= 60) recs.push("Good effort overall. Focus on refining your weaker areas to push your proficiency into the top tier.");
+            else recs.push("You need more consistent study across multiple areas. Consider establishing a daily 30-minute English practice routine.");
+
+            // 2 to 6. Category Specific
+            if(pcts.listening < 70) recs.push("Listening needs work. Try watching English shows with subtitles first, then re-watch without them.");
+            else recs.push("Strong listening skills demonstrated. Challenge yourself with fast-paced podcasts featuring various regional accents.");
+
+            if(pcts.reading < 70) recs.push("Reading comprehension can improve. Read short news articles daily and write a brief summary of each.");
+            else recs.push("Great reading comprehension. Expand your vocabulary further by reading opinion pieces or short literature.");
+
+            if(pcts.writing < 70) recs.push("Writing requires attention. Practice writing short paragraphs daily, focusing heavily on varied sentence structure.");
+            else recs.push("Solid writing foundations. Focus on integrating complex transition words to make your texts flow more professionally.");
+
+            if(pcts.vocabulary < 70) recs.push("Review unit vocabulary thoroughly. Create flashcards specifically for phrasal verbs as they require memorization.");
+            else recs.push("Good vocabulary base. Begin learning synonyms for common words to make your spoken and written expression more precise.");
+
+            if(pcts.grammar < 70) recs.push("Grammar concepts need reinforcement. Review the specific rules for causative verbs ('make/let/allow') and past habits.");
+            else recs.push("Grammar is solid. Continue practicing these structures until using them feels completely natural in conversation.");
+
+            // Sort to find weakest for targeted action
+            const sorted = Object.entries(pcts).sort((a,b) => a[1] - b[1]);
+            const weakest = sorted[0][0];
+
+            const targeted = {
+                listening: "Targeted Action: Spend 10 minutes a day doing active dictation exercises to catch small details in rapid spoken English.",
+                reading: "Targeted Action: Highlight unknown words while reading, but always attempt to guess their meaning from context before translating.",
+                writing: "Targeted Action: Read examples of well-structured essays and attempt to mimic their exact paragraph structure in your own writing.",
+                vocabulary: "Targeted Action: Group new vocabulary words by theme or scenario rather than alphabetical lists to help your brain make connections.",
+                grammar: "Targeted Action: Write 5 original sentences relating to your own life for every new grammar rule you learn to solidify it in memory."
+            };
+
+            recs.push(targeted[weakest]);
+
+            // Ensure exactly 8
+            while(recs.length < 8) {
+                recs.push("Consistency is key. Regular exposure to the language will naturally improve all skill areas over time.");
+            }
+            
+            const finalRecs = recs.slice(0, 8);
+
+            const container = document.getElementById('recommendationsList');
+            container.innerHTML = '';
+            finalRecs.forEach((r, i) => {
+                container.innerHTML += `
+                    <div class="flex items-start gap-4 bg-slate-800/80 p-4 rounded-xl border border-slate-700 hover:border-cyan-500/30 transition-colors">
+                        <div class="bg-slate-900 text-cyan-400 w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold border border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
+                            ${i + 1}
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">${r}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Utility: Custom Error Modal
+        function showError(msg) {
+            document.getElementById('errorMessage').innerText = msg;
+            const modal = document.getElementById('errorModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('errorModalContent').classList.remove('scale-95');
+                document.getElementById('errorModalContent').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeError() {
+            document.getElementById('errorModalContent').classList.remove('scale-100');
+            document.getElementById('errorModalContent').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('errorModal').classList.add('hidden');
+            }, 150);
+        }
+    </script>
+</body>
+</html>
